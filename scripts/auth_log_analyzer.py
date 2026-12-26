@@ -37,7 +37,8 @@ from datetime import datetime
 #   Dec 14 22:14:09 web01 sshd[1902]: Failed password for invalid user admin from 203.0.113.45 port 40122 ssh2
 # ---------------------------------------------------------------------------
 LINE_RE = re.compile(
-    r"^(?P<ts>[A-Z][a-z]{2}\s+\d{1,2}\s\d{2}:\d{2}:\d{2})\s+"
+    r"^(?P<ts>(?:[A-Z][a-z]{2}\s+\d{1,2}\s\d{2}:\d{2}:\d{2}|"
+    r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})))\s+"
     r"(?P<host>\S+)\s+"
     r"(?P<prog>[\w\-./]+)(?:\[(?P<pid>\d+)\])?:\s+"
     r"(?P<msg>.*)$"
@@ -133,7 +134,7 @@ def analyze(path, threshold=5):
             host = m.group("host")
 
             # ---- SSH events -------------------------------------------------
-            if prog == "sshd":
+            if prog in ("sshd", "sshd-session"):
                 fm = SSH_FAILED_RE.search(msg)
                 if fm:
                     ev = {"line": lineno, "ts": ts, "host": host, "user": fm.group("user"),
