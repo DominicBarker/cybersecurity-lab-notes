@@ -69,7 +69,7 @@ SUSPICIOUS_SUDO_PATTERNS = [
     (re.compile(r"/etc/(shadow|gshadow|sudoers)\b"), "reads or edits credential/privilege files", "HIGH"),
     (re.compile(r"\b(curl|wget)\b.*\|\s*(ba|z|da)?sh\b"), "downloads and pipes a remote script to a shell", "CRITICAL"),
     (re.compile(r"\b(nc|ncat|netcat|socat)\b"), "network tool often used for reverse shells", "HIGH"),
-    (re.compile(r"\b(useradd|adduser|usermod|visudo|passwd)\b"), "changes accounts or sudo privileges", "HIGH"),
+    (re.compile(r"(?:^|(?:;|&&|\|\||\|)\s*|-c\s+[\x27\"]?)(?:/\S*/)?(useradd|adduser|usermod|visudo|passwd)\b"), "changes accounts or sudo privileges", "HIGH"),
     (re.compile(r"\bchmod\s+(\+s|[0-7]?[4-7][0-7]{3})\b"), "sets SUID bit or world-writable permissions", "HIGH"),
     (re.compile(r"\bbase64\s+(-d|--decode)\b"), "decodes an obfuscated payload", "MEDIUM"),
     (re.compile(r"\b(ba|z)?sh\s+-i\b|\bpython3?\s+-c\b.*pty"), "interactive shell / TTY upgrade", "MEDIUM"),
